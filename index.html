@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI supply chain screen</title>
+<meta name="claude:search" content="A supply chain screen for semiconductor and AI stocks, like Bloomberg's SPLC. Pick a company to see its suppliers on the left and customers on the right, with the share of revenue, contract size, evidence level and source for each link. White page with teal bars and serif titles; includes a searchable table of every link.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--mute:light-dark(#565d63,#a5b0b2);--rule:light-dark(#d5d9da,#2c393c);--teal:light-dark(#0b5d63,#4fb3ba);--soft:light-dark(#e6f0f0,#17282b);--on:light-dark(#fff,#0d1416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:28px max(16px,3vw) 60px}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:26px;margin:0 0 6px}h3{font-size:20px;padding-bottom:8px;border-bottom:2px solid var(--teal)}
+p{margin:8px 0;max-width:72ch}.m{color:var(--mute);font-size:14px}
+a{color:var(--teal)}button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#pick{display:grid;gap:2px;margin:20px 0 24px;border-block:1px solid var(--rule);padding-block:8px}
+#pick div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#pick span{width:150px;font-size:14px;color:var(--mute)}
+#pick button{min-height:44px;padding:0 13px;border:1px solid var(--rule);background:none;border-radius:4px;cursor:pointer;font-size:15px}
+#pick button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+#scr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr) minmax(0,1fr);gap:22px;align-items:start}
+#co{background:var(--teal);color:var(--on);padding:22px 20px}
+#co h2{font-size:32px}#co p{font-size:15px}#co a{color:inherit}
+#co dl{margin:14px 0 0;border-top:1px solid;padding-top:10px}#co dt{font-size:14px}#co dd{margin:0 0 10px;font-size:22px;font-weight:600;line-height:1.2}
+.l{padding:13px 0;border-bottom:1px solid var(--rule)}
+.t{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.t b,.t button{font-size:17px;font-weight:600}.t button{border:0;background:none;padding:8px 0;margin:-8px 0;text-align:left;color:var(--teal);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.t strong{white-space:nowrap;font-size:17px;font-variant-numeric:tabular-nums}
+.b{height:8px;background:var(--soft);margin:7px 0 5px}.b i{display:block;height:100%;background:var(--teal);border-radius:0 4px 4px 0}
+.l p{font-size:14px;margin:3px 0;line-height:1.45}
+.e{font-size:13px;color:var(--mute)}.e b{color:var(--ink);font-weight:600}
+section{margin-top:44px}#un{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}
+#q{width:100%;max-width:420px;min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--mute);border-radius:4px;background:var(--bg);margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;border-bottom:2px solid var(--teal);padding:8px 10px 8px 0}td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+@media(max-width:860px){#scr{grid-template-columns:minmax(0,1fr)}#co{order:-1}#pick span{width:100%;margin-top:6px}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:7em minmax(0,1fr);border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+</style></head><body><main>
+<h1>AI supply chain screen</h1>
+<p>Pick a company. Its suppliers are on the left, its customers on the right. Percentages always mean the <b>share of the seller's revenue</b>.</p>
+<nav id="pick" aria-label="Companies"></nav>
+<div id="scr" aria-live="polite"><div id="sup"></div><div id="co"></div><div id="cus"></div></div>
+<section><h2>Large customers the company does not name</h2><p class="m" id="unt"></p><div id="un"></div></section>
+<section><h2>Money flowing back to customers</h2><p class="m">Suppliers that also finance the companies buying from them. If the customer struggles, they lose the sale and the investment.</p><div id="back"></div></section>
+<section><h2>Every link</h2><label for="q" class="m">Filter by company or word</label><br><input id="q" type="search" placeholder="NVIDIA, power, backlog…"><p class="m" id="n"></p>
+<table class="stack"><thead><tr><th>Seller</th><th>Buyer</th><th>What</th><th>Size</th><th>Evidence</th></tr></thead><tbody id="tb"></tbody></table></section>
+<section><h2>How to read it</h2>
+<p><b>Company filing:</b> read in the filing. <b>Filing, second-hand:</b> a figure from a filing or company report, as quoted by an article or a summary. <b>Press:</b> reported or attributed by media, not confirmed by the company. <b>No figure:</b> a widely known relationship with no published amount.</p>
+<p>Contract totals run over several years, are often maximums, and are not revenue yet. Do not add them up. Empty spaces are real gaps: Bloomberg fills them with its own estimates, this page does not.</p>
+<p class="m">Data collected 23 December 2026. It does not update by itself. Made by Claude, whose maker Anthropic is one of the companies shown. Not investment advice.</p></section>
+</main>
+<script>
+{
+const G=[['AI labs',['ANT','OAI']],['Cloud and computing',['MSFT','GOOG','AMZN','META','ORCL','CRWV','SPCX']],['Chips',['NVDA','AVGO','AMD','MRVL','ARM','CBRS']],['Memory',['SKHY','MU']],['Factories and tools',['TSM','ASML','LRCX','AMAT']],['Power',['CEG','ENR']]];
+const S={
+nvq:'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R68.htm',nvh:'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R69.htm',nv:'https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm',
+ts:'https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf',tsn:'https://chipdispatch.com/articles/nvidia-supplies-about-20-of-tsmc-and-sk-hynix-revenue',tsa:'https://www.cloudspress.com/apple-is-still-a-tsmc-giant-but-nvidia-now-appears-to-be-its-biggest-customer/',
+av:'https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000094/avgo-20261101.htm',mv:'https://investor.marvell.com/sec-filings/all-sec-filings/content/0001835632-26-000011/mrvl-20260131.htm',
+ar:'https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/R58.htm',ar2:'https://www.sec.gov/Archives/edgar/data/0001973239/000197323926000097/arm-20260331.htm',arp:'https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/R56.htm',
+sk:'https://www.mt.co.kr/en/industry/2026/11/16/2026111616522964804',skp:'https://www.sec.gov/Archives/edgar/data/0002120882/000119312526299963/d32785d424b4.htm',mu:'https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf',
+lr:'https://www.sec.gov/Archives/edgar/data/0000707549/000070754926000037/lrcx-20260628.htm',am:'https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm',as:'https://www.sec.gov/Archives/edgar/data/0000937966/000162828026011378/asml-20251231.htm',asz:'https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/R20.htm',
+sp:'https://www.sec.gov/Archives/edgar/data/0001181412/000162828026066880/spcx-20260930.htm',spa:'https://teslanorth.com/2026/10/29/spacex-customer-b-345-q3-reportedly-anthropic/',
+vl:'https://www.vlsi.kr/en/anthropic-s1-compute-commitments-en/',be:'https://bem.ai/log/anthropic-s1',ac:'https://www.amcompute.com/insights/hyperscaler-and-neocloud-backlog',st:'https://www.stocktitan.net/articles/openai-suppliers-nvidia-amd-broadcom-contracts-december-2026',
+cw:'https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm',ce:'https://www.ans.org/news/article-8291/secondquarter-updates-from-constellation-new-ppas-crane-restart-and-more/',cs:'https://www.constellationenergy.com/content/dam/constellationenergy/pdfs/impact/sustainability/csr/Constellation-2026-Sustainability-Report.pdf',cg:'https://thedailyrecord.com/2026/10/06/md-based-constellation-power-deal-google/',cy:'https://finance.yahoo.com/news/constellation-energy-corporation-ceg-unit-033403560.html',en:'https://www.turbomachinerymag.com/view/siemens-energy-fy2026-record-backlog-164-billion-gas-services-orders'};
+// id: [name, ticker, what it does, [[label,value]...]]
+const C={
+ANT:['Anthropic','ANT','Sells Claude. Buys computing from almost everyone on this page.',[['Revenue, nine months 2026','$33.2bn'],['Total compute commitments','about $901bn']],'vl'],
+OAI:['OpenAI','private','Sells ChatGPT. Its contracts make up a large part of several cloud backlogs.',[['Announced with four cloud sellers','about $710bn']],'ac'],
+MSFT:['Microsoft','MSFT','Azure cloud. Sells computing to both big labs.',[['Revenue, Jul to Sep 2026','$92.3bn'],['OpenAI share of commercial backlog, Dec 2025','45%']],'st'],
+GOOG:['Alphabet','GOOG','Google Cloud and its own TPU chips.',[],''],
+AMZN:['Amazon','AMZN','AWS cloud and its own Trainium chips.',[['Long-term customer commitments, Sep 2026','$578bn']],'st'],
+META:['Meta','META','Buys computing for its own products. A customer in this chain.',[],''],
+ORCL:['Oracle','ORCL','Cloud data centres.',[['Backlog, Nov 2026','$638bn'],['OpenAI share, S&P estimate','about half']],'ac'],
+CRWV:['CoreWeave','CRWV','Rents out NVIDIA computing.',[['Revenue, Jul to Sep 2026','$3.7bn'],['Backlog, Sep 2026','$132.3bn']],'cw'],
+SPCX:['SpaceX','SPCX','Launch, Starlink and, since 2026, large AI computing sales.',[['Revenue, Jul to Sep 2026','$14.6bn']],'sp'],
+NVDA:['NVIDIA','NVDA','AI chips and complete systems.',[['Revenue, Aug to Oct 2026','$115.8bn'],['From large cloud companies','52%'],['Supply commitments, mainly memory and manufacturing','$390bn']],'nvh'],
+AVGO:['Broadcom','AVGO','Custom AI chips, networking and software.',[['Revenue, fiscal 2026','$106.5bn'],['Top five end customers','about 50%']],'av'],
+AMD:['AMD','AMD','AI chips and processors.',[['Revenue, Jul to Sep 2026','$13.4bn']],'https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm'],
+MRVL:['Marvell','MRVL','Custom chips and data centre networking.',[['Revenue, fiscal 2026','$8.2bn']],'mv'],
+ARM:['Arm','ARM','Licenses chip designs. Collects a royalty per chip.',[['Revenue, year to Mar 2026','$4.9bn'],['From related parties','30%']],'arp'],
+CBRS:['Cerebras','CBRS','Very large AI chips and computing services.',[['Backlog, Sep 2026','$26.1bn']],'st'],
+SKHY:['SK Hynix','SKHY','Memory chips, including the fast memory in AI systems.',[['Revenue, nine months 2026','₩236.5tn']],'sk'],
+MU:['Micron','MU','Memory chips.',[['Top ten customers, fiscal 2026','over half'],['Largest single customer','under 10%']],'mu'],
+TSM:['TSMC','TSM','Makes chips for most of the companies here.',[['From high-performance computing, 2025','58%'],['Top ten customers','78%']],'ts'],
+ASML:['ASML','ASML','Only maker of EUV machines, needed for the most advanced chips.',[['Sales, 2025','€32.7bn'],['Four largest customers','61.2%']],'as'],
+LRCX:['Lam Research','LRCX','Etching and deposition machines, strong in memory.',[['Revenue, fiscal 2026','$23.2bn'],['From China','34%']],'lr'],
+AMAT:['Applied Materials','AMAT','Broad range of chip-making machines.',[['Revenue, fiscal 2026','$34.4bn'],['From China','27%']],'am'],
+CEG:['Constellation Energy','CEG','Largest US nuclear operator. Sells power on 20-year contracts.',[],''],
+ENR:['Siemens Energy','ENR','Gas turbines and grid equipment.',[['Backlog, Sep 2026','€164bn'],['From data centres','about €15bn, under 10%']],'en'],
+AAPL:['Apple'],SSNG:['Samsung'],INTC:['Intel'],QCOM:['Qualcomm'],ARMC:['Arm China'],ZEISS:['Carl Zeiss SMT'],NSC:['Nscale'],LAM:['Lambda'],CYR:['CyrusOne'],WMT:['Walmart']};
+// seller, buyer, what, share % of seller revenue (or null), size text, evidence f/s/p/n, source, note
+const L=[
+['TSM','NVDA','Chip manufacturing',19,'19% of revenue, 2025','p','tsn','TSMC reports the 19% for its largest customer without a name. Press says it is NVIDIA.'],
+['TSM','AAPL','Chip manufacturing',17,'17% of revenue, 2025','p','tsa','TSMC reports the 17% for its second-largest customer without a name. Press says it is Apple.'],
+['TSM','AVGO','Chip manufacturing',null,'Most of Broadcom\'s wafers','s','av','Broadcom says the vast majority of its wafers in fiscal 2026 came from TSMC.'],
+['TSM','AMD','Chip manufacturing',null,'','n','',''],['TSM','MRVL','Chip manufacturing',null,'','n','mv','Marvell says most products are made by foundries in Taiwan, without a name in the parts read.'],
+['SKHY','NVDA','Memory for AI chips',14.8,'14.8% of revenue, nine months 2026','p','sk','The customer is unnamed. The market sees it as NVIDIA. It was 23.9% in all of 2025.'],
+['MU','NVDA','Memory for AI chips',null,'Under 10% of revenue','f','mu','No Micron customer reached 10% in fiscal 2026.'],
+['ASML','TSM','Lithography machines',null,'','n','as','Four unnamed customers were each above 10% in 2025.'],['ASML','SSNG','Lithography machines',null,'','n','',''],['ASML','INTC','Lithography machines',null,'','n','',''],['ASML','MU','Lithography machines',null,'','n','',''],
+['ASML','SKHY','EUV machines',null,'about ₩11.9tn planned','s','skp','SK Hynix\'s prospectus gives planned EUV purchases. ASML is the only maker of these machines.'],
+['LRCX','TSM','Chip-making machines',null,'Named as a top customer','s','lr','The four top customers were 16%, 15%, 12% and 12% of revenue. Which is which is not disclosed.'],['LRCX','SSNG','Chip-making machines',null,'Named as a top customer','s','lr',''],['LRCX','SKHY','Chip-making machines',null,'Named as a top customer','s','lr',''],['LRCX','MU','Chip-making machines',null,'Named as a top customer','s','lr',''],
+['AMAT','TSM','Chip-making machines',null,'','n','',''],['AMAT','SSNG','Chip-making machines',null,'','n','',''],['AMAT','MU','Chip-making machines',null,'','n','',''],
+['ZEISS','ASML','Optics for lithography',null,'ASML\'s only supplier','f','asz','ASML owns 24.9% of the Zeiss holding company.'],
+['ARM','ARMC','Chip designs, China',16,'16% of revenue, year to Mar 2026','s','ar2','A related party and Arm\'s largest customer.'],['ARM','QCOM','Chip designs',9,'9% of revenue, year to Mar 2026','s','ar2','The two are also in court over licences.'],
+['ARM','NVDA','Chip designs',null,'','n','',''],['ARM','AMZN','Chip designs',null,'','n','',''],['ARM','GOOG','Chip designs',null,'','n','',''],['ARM','MSFT','Chip designs',null,'','n','',''],['ARM','AAPL','Chip designs',null,'','n','',''],
+['NVDA','MSFT','AI systems',null,'','n','nvh','Large cloud companies together were 52% of NVIDIA\'s revenue. No split by name.'],['NVDA','AMZN','AI systems',null,'','n','nvh',''],['NVDA','GOOG','AI systems',null,'','n','nvh',''],['NVDA','META','AI systems',null,'','n','nvh',''],['NVDA','ORCL','AI systems',null,'','n','nvh',''],['NVDA','CRWV','AI systems',null,'','n','',''],['NVDA','SPCX','AI systems',null,'','n','',''],
+['NVDA','OAI','AI systems',null,'10 GW, letter of intent','s','st','No dollar value and no final contract found.'],
+['AVGO','ANT','Five-year leases of Google-designed AI chips',null,'about $161bn','s','be','From the original share prospectus. The amended one gives about the same.'],
+['AVGO','GOOG','Custom AI chips (TPU)',null,'','n','av','Broadcom names no customer. One distributor carried 49% of revenue.'],['AVGO','META','Custom AI chips',null,'','n','',''],
+['AVGO','OAI','Custom AI chips',null,'10 GW, term sheet','s','st','No dollar value, not stated as binding.'],
+['AMD','OAI','AI chips',null,'up to 6 GW','s','st','AMD called the first gigawatt binding in 2025. Its latest report no longer uses that word.'],['AMD','ANT','AI chips',null,'over $20bn','s','vl','For 2027, according to one summary of the prospectus.'],
+['MRVL','AMZN','Custom chips',null,'','n','',''],['MRVL','MSFT','Custom chips',null,'','n','',''],
+['CBRS','OAI','AI computing',34,'34% of revenue, Jul to Sep 2026','s','st','750 MW contracted. Deliveries are running late.'],
+['GOOG','ANT','Cloud and TPU computing',null,'about $121bn to 2033','s','ac','Final prospectus. An earlier version said at least $114.5bn.'],['AMZN','ANT','Cloud and Trainium computing',null,'$110bn to 2036','s','vl',''],['MSFT','ANT','Cloud computing',null,'about $47bn to 2033','s','ac','An earlier version of the prospectus said $44.9bn.'],
+['SPCX','ANT','AI computing',34.5,'34.5% of revenue, Jul to Sep 2026','p','spa','SpaceX does not name this customer. Bloomberg reported it is Anthropic. Contract up to $120.5bn through 2029; either side can cancel with 90 days\' notice.'],
+['NSC','ANT','AI computing',null,'$44.6bn into 2033','s','be','Single source.'],['LAM','ANT','AI computing',null,'$41.3bn into 2034','s','be','Single source.'],
+['MSFT','OAI','Azure computing',10.8,'10.8% of revenue, Jul to Sep 2026','s','st','About $10.0bn in the quarter, including revenue share. OpenAI also committed to an extra $250bn of Azure.'],
+['ORCL','OAI','Data centres',null,'about $300bn over 5 years','p','ac','Oracle does not name the customer. S&P puts OpenAI at about half of the backlog.'],['AMZN','OAI','Cloud and Trainium computing',null,'$138bn','s','st','$38bn plus a $100bn extension over 8 years.'],['CRWV','OAI','NVIDIA computing',null,'up to $22.4bn','s','st','Maximum of three orders.'],['CRWV','META','NVIDIA computing',null,'up to $35.2bn','s','ac','$14.2bn from 2025 plus $21.0bn from 2026.'],
+['CEG','MSFT','Nuclear power, 20 years',null,'835 MW','p','ce','The restarted Crane plant.'],['CEG','META','Nuclear power, 20 years',null,'1,121 MW','s','cs','The Clinton plant.'],['CEG','GOOG','Nuclear power, 20 years',null,'890 MW','p','cg','Signed October 2026.'],['CEG','CYR','Power for Texas data centres',null,'over 1,100 MW','p','cy','Includes 380 MW signed in February 2026.'],['CEG','WMT','Nuclear power',null,'176 MW','p','ce','Signed in spring 2026.']];
+// company, label, share, period, evidence, source
+const U=[['NVDA','Customer 1',14,'Aug to Oct 2026','f','nvq'],['NVDA','Customer 2',11,'Aug to Oct 2026','f','nvq'],['NVDA','Customer 3',11,'Aug to Oct 2026','f','nvq'],
+['AVGO','One distributor',49,'fiscal 2026','f','av'],['MRVL','Distributor A',37,'fiscal 2026','s','mv'],['MRVL','Customer A',14,'fiscal 2026','s','mv'],
+['ARM','Second-largest customer',14,'year to Mar 2026','f','ar'],['ARM','Third-largest customer',12,'year to Mar 2026','f','ar'],
+['SPCX','Customer A',16.6,'Jul to Sep 2026','f','sp'],['CRWV','Customer B',30,'Jul to Sep 2026','s','cw'],['CRWV','Customer A',24,'Jul to Sep 2026','s','cw'],['SKHY','Customer B',10.1,'nine months 2026','s','sk'],
+['LRCX','Largest customer',16,'fiscal 2026','s','lr'],['LRCX','Second',15,'fiscal 2026','s','lr'],['LRCX','Third',12,'fiscal 2026','s','lr'],['LRCX','Fourth',12,'fiscal 2026','s','lr'],
+['AMAT','Largest customer',20,'fiscal 2026','s','am'],['AMAT','Second',15,'fiscal 2026','s','am'],['AMAT','Third',11,'fiscal 2026','s','am'],['ASML','Four customers together',61.2,'2025','s','as'],['ENR','Data centres, share of backlog',9,'about €15bn of €164bn','p','en']];
+const B=[['NVDA','OAI','guarantees up to $105bn of lease and power payments for an OpenAI site in Ohio','f','nv'],['AMZN','OAI','invested $50bn in OpenAI in 2026','s','st'],['NVDA','ANT','bought $10bn of Anthropic shares','s','vl'],['GOOG','ANT','bought $10bn of Anthropic shares','s','vl'],['AMD','ANT','bought $2.5bn of Anthropic shares','s','vl'],['AVGO','ANT','bought $1bn of Anthropic shares','s','vl'],['MU','ANT','bought $1bn of Anthropic shares','s','vl'],['MSFT','ANT','bought $1bn of Anthropic shares','s','vl'],['TSM','ANT','bought $0.5bn of Anthropic shares','s','vl'],['AMD','OAI','gave OpenAI the right to up to 160 million AMD shares at $0.01','s','st']];
+const E={f:'Company filing',s:'Filing, second-hand',p:'Press',n:'No figure'},$=i=>document.getElementById(i),N=k=>C[k][0],P=k=>!!C[k][1];
+const src=s=>s?` · <a href="${S[s]||s}">source</a>`:'',ev=(e,s)=>`<p class="e"><b>${E[e]}</b>${src(s)}</p>`;
+const bar=v=>v?`<div class="b"><i style="width:${v}%"></i></div>`:'';
+const nm=k=>P(k)?`<button data-k="${k}">${N(k)}</button>`:`<b>${N(k)}</b>`;
+const amt=l=>{const m=/\$([\d.]+)bn/.exec(l[4]);return m?+m[1]:0},ord=(a,b)=>(b[3]||0)-(a[3]||0)||amt(b)-amt(a)||(a[5]=='n')-(b[5]=='n');
+const row=(l,k,sup)=>`<div class="l"><div class="t">${nm(k)}${l[3]?`<strong>${l[3]}%</strong>`:''}</div>${bar(l[3])}<p>${l[2]}${l[4]?`: ${l[3]&&sup?l[4].replace('of revenue',`of ${N(k)}'s revenue`):l[4]}`:''}</p>${l[7]?`<p class="m">${l[7]}</p>`:''}${ev(l[5],l[6])}</div>`;
+$('pick').innerHTML=G.map(([g,a])=>`<div><span>${g}</span>${a.map(k=>`<button data-k="${k}">${N(k)}</button>`).join('')}</div>`).join('');
+function show(k,top){
+ const c=C[k],sup=L.filter(l=>l[1]==k).sort(ord),cus=L.filter(l=>l[0]==k).sort(ord),un=U.filter(u=>u[0]==k);
+ $('sup').innerHTML=`<h3>Suppliers</h3>`+(sup.map(l=>row(l,l[0],1)).join('')||'<p class="m">No supplier link with a public source yet.</p>');
+ $('cus').innerHTML=`<h3>Customers</h3>`+(cus.map(l=>row(l,l[1],0)).join('')||`<p class="m">${k=='ANT'||k=='OAI'?'Sells to many businesses and consumers. No named large customer found.':'No named customer found.'}</p>`);
+ $('co').innerHTML=`<h2>${c[0]}</h2><p>${c[1]=='private'?'Private company':c[1]}</p><p>${c[2]}</p>${c[3].length?`<dl>${c[3].map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl><p><a href="${S[c[4]]||c[4]}">Source</a></p>`:''}`;
+ $('unt').textContent=un.length?`${c[0]} reports these shares but not who they are.`:`None found for ${c[0]}.`;
+ $('un').innerHTML=un.map(u=>`<div class="l"><div class="t"><b>${u[1]}</b><strong>${u[0]=='ENR'?'about ':''}${u[2]}%</strong></div>${bar(u[2])}<p>${u[3]}</p>${ev(u[4],u[5])}</div>`).join('');
+ document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
+ if(top)$('scr').scrollIntoView({block:'start'});
+}
+$('back').innerHTML=B.map(b=>`<div class="l"><p><b>${N(b[0])}</b> ${b[2]}.</p>${ev(b[3],b[4])}</div>`).join('');
+function tab(){const q=$('q').value.trim().toLowerCase(),r=L.filter(l=>[N(l[0]),C[l[0]][1],N(l[1]),C[l[1]][1],l[2],l[4],l[7],E[l[5]]].join(' ').toLowerCase().includes(q));
+ $('n').textContent=`${r.length} of ${L.length} links`;
+ $('tb').innerHTML=r.map(l=>`<tr><td data-l="Seller">${N(l[0])}</td><td data-l="Buyer">${N(l[1])}</td><td data-l="What">${l[2]}</td><td data-l="Size">${l[4]||'not published'}</td><td data-l="Evidence"><span>${E[l[5]]}${src(l[6])}</span></td></tr>`).join('')}
+$('q').addEventListener('input',tab);tab();
+const go=()=>{const h=location.hash.slice(1).toUpperCase();show(G.flatMap(g=>g[1]).includes(h)?h:'NVDA')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;try{history.replaceState(null,'','#'+k.toLowerCase())}catch{}show(k,!b.closest('#pick')||innerWidth<=860)});
+addEventListener('hashchange',go);go();
+}
+</script></body></html>
