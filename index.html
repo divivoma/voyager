@@ -1,57 +1,82 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI supply chain screen</title>
-<meta name="claude:search" content="A supply chain screen for semiconductor and AI stocks, like Bloomberg's SPLC. Pick a company to see its suppliers on the left and customers on the right, with the share of revenue, contract size, evidence level and source for each link. White page with teal bars and serif titles; includes a searchable table of every link.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
+<meta name="claude:search" content="An interactive block diagram of the semiconductor and AI supply chain, like Bloomberg's SPLC. The whole chain view shows companies as blocks joined by arrows; the one company view puts a company in the middle with suppliers wired in on the left and customers on the right, with revenue share, contract size and source. Black and white with blue supply arrows and pink investment arrows.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--mute:light-dark(#565d63,#a5b0b2);--rule:light-dark(#d5d9da,#2c393c);--teal:light-dark(#0b5d63,#4fb3ba);--soft:light-dark(#e6f0f0,#17282b);--on:light-dark(#fff,#0d1416)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111318,#eef0f4);--mute:light-dark(#555b66,#a7afbd);--rule:light-dark(#d3d7de,#303744);--faint:light-dark(#d9dde4,#2a313d);--blue:light-dark(#1746e0,#8fa8ff);--soft:light-dark(#e9eeff,#1a2340);--money:light-dark(#c4114f,#ff86ae);--on:light-dark(#fff,#0e1116)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-main{max-width:1240px;margin:auto;padding:28px max(16px,3vw) 60px}
-h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
-h1{font-size:clamp(30px,5vw,44px)}h2{font-size:26px;margin:0 0 6px}h3{font-size:20px;padding-bottom:8px;border-bottom:2px solid var(--teal)}
-p{margin:8px 0;max-width:72ch}.m{color:var(--mute);font-size:14px}
-a{color:var(--teal)}button,select,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-#pick{display:grid;gap:2px;margin:20px 0 24px;border-block:1px solid var(--rule);padding-block:8px}
-#pick div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-#pick span{width:150px;font-size:14px;color:var(--mute)}
-#pick button{min-height:44px;padding:0 13px;border:1px solid var(--rule);background:none;border-radius:4px;cursor:pointer;font-size:15px}
-#pick button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
-#scr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr) minmax(0,1fr);gap:22px;align-items:start}
-#co{background:var(--teal);color:var(--on);padding:22px 20px}
-#co h2{font-size:32px}#co p{font-size:15px}#co a{color:inherit}
-#co dl{margin:14px 0 0;border-top:1px solid;padding-top:10px}#co dt{font-size:14px}#co dd{margin:0 0 10px;font-size:22px;font-weight:600;line-height:1.2}
-.l{padding:13px 0;border-bottom:1px solid var(--rule)}
-.t{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.t b,.t button{font-size:17px;font-weight:600}.t button{border:0;background:none;padding:8px 0;margin:-8px 0;text-align:left;color:var(--teal);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.t strong{white-space:nowrap;font-size:17px;font-variant-numeric:tabular-nums}
-.b{height:8px;background:var(--soft);margin:7px 0 5px}.b i{display:block;height:100%;background:var(--teal);border-radius:0 4px 4px 0}
-.l p{font-size:14px;margin:3px 0;line-height:1.45}
-.e{font-size:13px;color:var(--mute)}.e b{color:var(--ink);font-weight:600}
-section{margin-top:44px}#un{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}
-#q{width:100%;max-width:420px;min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--mute);border-radius:4px;background:var(--bg);margin:10px 0}
-table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;border-bottom:2px solid var(--teal);padding:8px 10px 8px 0}td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
-@media(max-width:860px){#scr{grid-template-columns:minmax(0,1fr)}#co{order:-1}#pick span{width:100%;margin-top:6px}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1280px;margin:auto;padding:22px max(16px,2.5vw) 60px}
+h1{font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.05;margin:0}h2{font-size:24px;font-weight:800;margin:0 0 6px}
+p{margin:8px 0;max-width:74ch}.m{color:var(--mute);font-size:14px}a{color:var(--blue)}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:16px 0 10px}
+#tabs{display:flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+#tabs button{border:0;background:none;min-height:44px;padding:0 16px;font-weight:700}#tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#sel{min-height:48px;padding:0 12px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);font-size:16px;font-weight:700;max-width:100%}
+#key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--mute);margin:0 0 14px}#key span{display:flex;align-items:center;gap:8px}
+#key i{width:34px;border-top:3px solid var(--blue)}
+#key .p{border-top-style:dashed}#key .n{border-top-style:dotted}#key .money{border-color:var(--money)}
+[hidden]{display:none!important}
+/* whole chain */
+#scroll{overflow-x:auto}
+#map{position:relative;min-width:860px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:72px;padding:4px 6px 10px;isolation:isolate}
+#wires{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:none}
+.col{display:flex;flex-direction:column;gap:14px}.col>*{flex:none}.col .k,.col .mid{margin-block:auto}
+.col>p{margin:0;font-size:14px;font-weight:700;line-height:1.2;min-height:34px;background:var(--bg)}.col>p.mid{min-height:0}
+.k{border:2px solid var(--ink);border-radius:6px;background:var(--bg);min-height:46px;padding:5px 9px;text-align:left;line-height:1.15;font-weight:700;font-size:15px;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.k small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+#map .k.off{border-color:var(--rule);color:var(--mute);font-weight:500}
+#map .k.rel{border-color:var(--blue);background:var(--soft)}
+#map .k.on{background:var(--blue);border-color:var(--blue);color:var(--on)}#map .on small{color:inherit}
+#info{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;border-top:2px solid var(--ink);margin-top:8px;padding-top:12px}#info p{margin:0}
+#open{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--blue);color:var(--on);font-weight:700}
+/* one company */
+#one{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.5fr) minmax(0,1fr)}
+#one h3{font-size:15px;font-weight:700;margin:0 0 8px;grid-row:1}#one h3.r{grid-column:3;text-align:right}
+.side{grid-row:2;display:flex;flex-direction:column;justify-content:space-around;gap:10px;padding-block:14px}
+#mid{grid-row:2;grid-column:2;background:var(--blue);color:var(--on);border-radius:8px;padding:18px 16px;display:flex;flex-direction:column;justify-content:center}
+#mid h2{font-size:28px;line-height:1.05;overflow-wrap:break-word}#mid p{font-size:15px;margin:6px 0}#mid a{color:inherit}
+#mid dl{margin:10px 0 0}#mid dt{font-size:14px;line-height:1.25}#mid dd{margin:0 0 10px;font-size:20px;font-weight:800;line-height:1.2}
+.row{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);align-items:stretch}.cus .row{grid-template-columns:minmax(0,1fr) minmax(0,.72fr)}
+.k.un{border-style:dashed;font-weight:500}.k.ext{border-color:var(--mute)}
+button.k:hover{background:var(--soft)}#map .k.on:hover{background:var(--blue)}
+.w{position:relative;--c:var(--blue);padding-bottom:6px}.w.money{--c:var(--money)}
+.w button{display:block;width:100%;min-height:42px;border:0;background:none;text-align:left;padding:3px 14px 4px 10px;font-size:14px;line-height:1.2}
+.w button b{display:block;font-size:15px}.w button:hover{text-decoration:underline}
+.w i{display:block;border-top:var(--h,2px) solid var(--c);margin-right:9px}.w.p i{border-top-style:dashed}.w.n i{border-top:3px dotted var(--c)}
+.w u{position:absolute;right:0;border-left:10px solid var(--c);border-block:7px solid transparent;transform:translateY(calc(-50% - var(--h,2px)/2))}
+.w.n u{--h:3px}
+.d{font-size:14px;padding:6px 12px 6px 10px;color:var(--mute)}.d b{color:var(--ink)}
+.none{font-size:14px;color:var(--mute);padding:0 14px}
+section{margin-top:44px}
+#q{width:100%;max-width:420px;min-height:44px;font-size:16px;padding:0 12px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+@media(max-width:860px){
+#one{grid-template-columns:minmax(0,1fr)}#one h3,#one h3.r,.side,#mid{grid-row:auto;grid-column:1;text-align:left}
+#one h3.r{margin:10px 0 0 24px}.side{padding-block:6px 18px}
+.sup{border-right:3px solid var(--blue);margin-right:22px}.cus{border-left:3px solid var(--blue);margin-left:22px;padding-block:12px 0}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:7em minmax(0,1fr);border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
 </style></head><body><main>
 <h1>AI supply chain screen</h1>
-<p>Pick a company. Its suppliers are on the left, its customers on the right. Percentages always mean the <b>share of the seller's revenue</b>.</p>
-<nav id="pick" aria-label="Companies"></nav>
-<div id="scr" aria-live="polite"><div id="sup"></div><div id="co"></div><div id="cus"></div></div>
-<section><h2>Large customers the company does not name</h2><p class="m" id="unt"></p><div id="un"></div></section>
-<section><h2>Money flowing back to customers</h2><p class="m">Suppliers that also finance the companies buying from them. If the customer struggles, they lose the sale and the investment.</p><div id="back"></div></section>
+<div id="bar"><div id="tabs"><button id="t1">Whole chain</button><button id="t2">One company</button></div><select id="sel" aria-label="Company"></select></div>
+<div id="key"><span><i></i>Filing or company figure</span><span><i class="p"></i>Press only</span><span><i class="n"></i>No published figure</span><span><i class="money"></i>Supplier invests in or backs its customer</span></div>
+<div id="v1"><div id="scroll"><div id="map"><svg id="wires" aria-hidden="true"></svg></div></div><div id="info" aria-live="polite"></div></div>
+<div id="v2" hidden><div id="one"></div><p class="m" id="hint"></p></div>
 <section><h2>Every link</h2><label for="q" class="m">Filter by company or word</label><br><input id="q" type="search" placeholder="NVIDIA, power, backlog…"><p class="m" id="n"></p>
 <table class="stack"><thead><tr><th>Seller</th><th>Buyer</th><th>What</th><th>Size</th><th>Evidence</th></tr></thead><tbody id="tb"></tbody></table></section>
 <section><h2>How to read it</h2>
+<p>Goods and services flow from left to right. A percentage always means the <b>share of the seller's revenue</b>, and a thicker line means a larger share. Select the text on an arrow for the details and the source.</p>
 <p><b>Company filing:</b> read in the filing. <b>Filing, second-hand:</b> a figure from a filing or company report, as quoted by an article or a summary. <b>Press:</b> reported or attributed by media, not confirmed by the company. <b>No figure:</b> a widely known relationship with no published amount.</p>
-<p>Contract totals run over several years, are often maximums, and are not revenue yet. Do not add them up. Empty spaces are real gaps: Bloomberg fills them with its own estimates, this page does not.</p>
+<p>Contract totals run over several years, are often maximums, and are not revenue yet. Do not add them up. Gaps are real: Bloomberg fills them with its own estimates, this page does not.</p>
 <p class="m">Data collected 23 December 2026. It does not update by itself. Made by Claude, whose maker Anthropic is one of the companies shown. Not investment advice.</p></section>
 </main>
 <script>
 {
-const G=[['AI labs',['ANT','OAI']],['Cloud and computing',['MSFT','GOOG','AMZN','META','ORCL','CRWV','SPCX']],['Chips',['NVDA','AVGO','AMD','MRVL','ARM','CBRS']],['Memory',['SKHY','MU']],['Factories and tools',['TSM','ASML','LRCX','AMAT']],['Power',['CEG','ENR']]];
+const G=[['Chip-making tools',['ZEISS','ASML','LRCX','AMAT']],['Factories, memory and chip designs',['TSM','SKHY','MU','SSNG','INTC','ARM']],['Chip companies',['NVDA','AVGO','AMD','MRVL','CBRS'],'Power',['CEG','ENR']],['Cloud and computing',['MSFT','GOOG','AMZN','META','ORCL','CRWV','SPCX']],['AI labs',['ANT','OAI']]];
 const S={
 nvq:'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R68.htm',nvh:'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R69.htm',nv:'https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm',
 ts:'https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf',tsn:'https://chipdispatch.com/articles/nvidia-supplies-about-20-of-tsmc-and-sk-hynix-revenue',tsa:'https://www.cloudspress.com/apple-is-still-a-tsmc-giant-but-nvidia-now-appears-to-be-its-biggest-customer/',
@@ -126,29 +151,66 @@ const U=[['NVDA','Customer 1',14,'Aug to Oct 2026','f','nvq'],['NVDA','Customer 
 ['AMAT','Largest customer',20,'fiscal 2026','s','am'],['AMAT','Second',15,'fiscal 2026','s','am'],['AMAT','Third',11,'fiscal 2026','s','am'],['ASML','Four customers together',61.2,'2025','s','as'],['ENR','Data centres, share of backlog',9,'about €15bn of €164bn','p','en']];
 const B=[['NVDA','OAI','guarantees up to $105bn of lease and power payments for an OpenAI site in Ohio','f','nv'],['AMZN','OAI','invested $50bn in OpenAI in 2026','s','st'],['NVDA','ANT','bought $10bn of Anthropic shares','s','vl'],['GOOG','ANT','bought $10bn of Anthropic shares','s','vl'],['AMD','ANT','bought $2.5bn of Anthropic shares','s','vl'],['AVGO','ANT','bought $1bn of Anthropic shares','s','vl'],['MU','ANT','bought $1bn of Anthropic shares','s','vl'],['MSFT','ANT','bought $1bn of Anthropic shares','s','vl'],['TSM','ANT','bought $0.5bn of Anthropic shares','s','vl'],['AMD','OAI','gave OpenAI the right to up to 160 million AMD shares at $0.01','s','st']];
 const E={f:'Company filing',s:'Filing, second-hand',p:'Press',n:'No figure'},$=i=>document.getElementById(i),N=k=>C[k][0],P=k=>!!C[k][1];
-const src=s=>s?` · <a href="${S[s]||s}">source</a>`:'',ev=(e,s)=>`<p class="e"><b>${E[e]}</b>${src(s)}</p>`;
-const bar=v=>v?`<div class="b"><i style="width:${v}%"></i></div>`:'';
-const nm=k=>P(k)?`<button data-k="${k}">${N(k)}</button>`:`<b>${N(k)}</b>`;
+const src=s=>s?` · <a href="${S[s]||s}">source</a>`:'';
 const amt=l=>{const m=/\$([\d.]+)bn/.exec(l[4]);return m?+m[1]:0},ord=(a,b)=>(b[3]||0)-(a[3]||0)||amt(b)-amt(a)||(a[5]=='n')-(b[5]=='n');
-const row=(l,k,sup)=>`<div class="l"><div class="t">${nm(k)}${l[3]?`<strong>${l[3]}%</strong>`:''}</div>${bar(l[3])}<p>${l[2]}${l[4]?`: ${l[3]&&sup?l[4].replace('of revenue',`of ${N(k)}'s revenue`):l[4]}`:''}</p>${l[7]?`<p class="m">${l[7]}</p>`:''}${ev(l[5],l[6])}</div>`;
-$('pick').innerHTML=G.map(([g,a])=>`<div><span>${g}</span>${a.map(k=>`<button data-k="${k}">${N(k)}</button>`).join('')}</div>`).join('');
-function show(k,top){
- const c=C[k],sup=L.filter(l=>l[1]==k).sort(ord),cus=L.filter(l=>l[0]==k).sort(ord),un=U.filter(u=>u[0]==k);
- $('sup').innerHTML=`<h3>Suppliers</h3>`+(sup.map(l=>row(l,l[0],1)).join('')||'<p class="m">No supplier link with a public source yet.</p>');
- $('cus').innerHTML=`<h3>Customers</h3>`+(cus.map(l=>row(l,l[1],0)).join('')||`<p class="m">${k=='ANT'||k=='OAI'?'Sells to many businesses and consumers. No named large customer found.':'No named customer found.'}</p>`);
- $('co').innerHTML=`<h2>${c[0]}</h2><p>${c[1]=='private'?'Private company':c[1]}</p><p>${c[2]}</p>${c[3].length?`<dl>${c[3].map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl><p><a href="${S[c[4]]||c[4]}">Source</a></p>`:''}`;
- $('unt').textContent=un.length?`${c[0]} reports these shares but not who they are.`:`None found for ${c[0]}.`;
- $('un').innerHTML=un.map(u=>`<div class="l"><div class="t"><b>${u[1]}</b><strong>${u[0]=='ENR'?'about ':''}${u[2]}%</strong></div>${bar(u[2])}<p>${u[3]}</p>${ev(u[4],u[5])}</div>`).join('');
- document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
- if(top)$('scr').scrollIntoView({block:'start'});
+const tick=k=>C[k][1]=='private'?'private':C[k][1]||'';
+let cur='NVDA',view=1;
+$('map').insertAdjacentHTML('beforeend',G.map(g=>{let h='';for(let i=0;i<g.length;i+=2)h+=`<p${i?' class="mid"':''}>${g[i]}</p>`+g[i+1].map(k=>`<${P(k)?'button':'div'} class="k" data-b="${k}">${N(k)}${tick(k)&&tick(k)!=N(k)?`<small>${tick(k)}</small>`:''}</${P(k)?'button':'div'}>`).join('');return`<div class="col">${h}</div>`}).join(''));
+$('sel').innerHTML=G.map(g=>{let h='';for(let i=0;i<g.length;i+=2)h+=`<optgroup label="${g[i]}">${g[i+1].filter(P).map(k=>`<option value="${k}">${N(k)}</option>`).join('')}</optgroup>`;return h}).join('');
+const colOf={};G.forEach((g,c)=>g.forEach(a=>Array.isArray(a)&&a.forEach(k=>colOf[k]=c)));
+// orthogonal path with rounded corners
+const path=p=>{p=p.filter((a,i)=>!i||Math.abs(a[0]-p[i-1][0])+Math.abs(a[1]-p[i-1][1])>.5);let d='M'+p[0];for(let i=1;i<p.length-1;i++){const[a,b,c]=[p[i-1],p[i],p[i+1]],q=(u,v)=>{const l=Math.hypot(v[0]-u[0],v[1]-u[1]),r=Math.min(6,l/2)/l;return[u[0]+(v[0]-u[0])*r,u[1]+(v[1]-u[1])*r]};d+=`L${q(b,a)}Q${b} ${q(b,c)}`}return d+'L'+p[p.length-1]};
+function wires(){
+ const m=$('map'),o=m.getBoundingClientRect();if(!o.width)return;
+ const cols=[...m.querySelectorAll('.col')].map(c=>{const r=c.getBoundingClientRect(),ks=[...c.children].map(e=>e.getBoundingClientRect());return{l:r.left-o.left,r:r.right-o.left,g:ks.slice(1).map((b,i)=>(b.top+ks[i].bottom)/2-o.top).concat(ks[ks.length-1].bottom-o.top+7)}});
+ const box={};m.querySelectorAll('[data-b]').forEach(e=>{const r=e.getBoundingClientRect();box[e.dataset.b]={t:r.top-o.top,y:(r.top+r.bottom)/2-o.top,h:r.height}});
+ const all=[...L.map(l=>[l[0],l[1],l[5],0]),...B.map(b=>[b[0],b[1],b[3],1])].filter(l=>box[l[0]]&&box[l[1]]);
+ const lane=k=>{const a=G[colOf[k]].filter(Array.isArray).flat();return 12+(a.indexOf(k)+.5)/a.length*42};
+ const draw=([s,b,e,mo],hot)=>{
+  const c=colOf[s],t=colOf[b],y0=box[s].y+(mo?9:0),y1=box[b].y+(mo?9:0),P0=[[cols[c].r,y0]];
+  if(c==t){const x=cols[c].r+14;P0.push([x,y0],[x,y1],[cols[c].r+2,y1])}
+  else{let y=y0;for(let i=c;i<t;i++){const x=cols[i].r+lane(s)+(mo?4:0),last=i==t-1,ny=last?y1:cols[i+1].g.reduce((a,g)=>Math.abs(g-(y+y1)/2)<Math.abs(a-(y+y1)/2)?g:a);const z=last?ny:ny+(mo?5:0);P0.push([x,y],[x,z]);y=z}P0.push([cols[t].l-2,y1])}
+  const col=hot?(mo?'var(--money)':'var(--blue)'):'var(--faint)';
+  return`<path d="${path(P0)}" stroke="${col}" stroke-width="${hot?2.5:1.5}"${hot?` marker-end="url(#${mo?'am':'ab'})"`:''}${hot&&e=='p'?' stroke-dasharray="8 5"':hot&&e=='n'?' stroke-dasharray="2 4"':''}/>`};
+ const hot=l=>l[0]==cur||l[1]==cur,mk=(i,c)=>`<marker id="${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+ $('wires').innerHTML=`<defs>${mk('ab','var(--blue)')}${mk('am','var(--money)')}</defs>`+all.filter(l=>!hot(l)&&!l[3]).map(l=>draw(l,0)).join('')+all.filter(hot).map(l=>draw(l,1)).join('');
 }
-$('back').innerHTML=B.map(b=>`<div class="l"><p><b>${N(b[0])}</b> ${b[2]}.</p>${ev(b[3],b[4])}</div>`).join('');
+function map(){
+ const rel=new Set([...L,...B].filter(l=>l[0]==cur||l[1]==cur).flatMap(l=>[l[0],l[1]]));
+ $('map').querySelectorAll('[data-b]').forEach(e=>{const k=e.dataset.b;e.classList.toggle('on',k==cur);e.classList.toggle('rel',k!=cur&&rel.has(k));e.classList.toggle('off',!rel.has(k)&&k!=cur);if(P(k))e.setAttribute('aria-pressed',k==cur)});
+ const s=L.filter(l=>l[1]==cur).length,c=L.filter(l=>l[0]==cur),out=c.filter(l=>!(l[1] in colOf)).map(l=>N(l[1])).concat(L.filter(l=>l[1]==cur&&!(l[0] in colOf)).map(l=>N(l[0]))),pl=(n,w)=>`${n||'no'} ${w}${n==1?'':'s'}`;
+ $('info').innerHTML=`<button id="open">Open ${N(cur)}</button><p><b>${N(cur)}</b>: ${pl(s,'named supplier')}, ${pl(c.length,'named customer')}.${out.length?` Not drawn here: ${out.join(', ')}.`:''}</p>`;
+ wires();
+}
+let id=0;
+const wire=(cls,h,what,size,more)=>{const i='d'+id++;return`<div class="w ${cls}"${h?` style="--h:${h}px"`:''}><button aria-expanded="false" aria-controls="${i}">${what}${size?`<b>${size}</b>`:''}</button><i></i><u></u><div class="d" id="${i}" hidden>${more}</div></div>`};
+const lw=(l,sup)=>wire(l[5],l[3]?2+l[3]/6:0,l[2],l[3]?`${l[3]}% of ${sup?N(l[0])+"'s ":''}revenue`:l[4],`${l[3]?l[4].replace(/^.*?, /,'').replace(/^./,x=>x.toUpperCase())+'. ':l[4]?'':'No amount published. '}${l[7]} <b>${E[l[5]]}</b>${src(l[6])}`);
+const mw=(b,sup)=>wire('money '+b[3],0,'Investment or backing','',`${N(b[0])} ${b[2]}. <b>${E[b[3]]}</b>${src(b[4])}`).replace('Investment or backing',(/\$[\d.]+bn/.exec(b[2])||[''])[0]?`${/guarantees/.test(b[2])?'Guarantees up to':/invested/.test(b[2])?'Invested':'Bought shares for'} ${/\$[\d.]+bn/.exec(b[2])[0]}`:'Gave rights to its own shares');
+const blk=k=>P(k)?`<button class="k" data-k="${k}">${N(k)}</button>`:`<div class="k ext">${N(k)}</div>`;
+function side(sup){
+ const me=sup?1:0,ot=sup?0:1,ls=L.filter(l=>l[me]==cur).sort(ord),bs=B.filter(b=>b[me]==cur),ks=[...new Set([...ls,...bs].map(l=>l[ot]))];
+ const rows=ks.map(k=>{const w=`<div>${ls.filter(l=>l[ot]==k).map(l=>lw(l,sup)).join('')}${bs.filter(l=>l[ot]==k).map(b=>mw(b,sup)).join('')}</div>`;return`<div class="row">${sup?blk(k)+w:w+blk(k)}</div>`});
+ if(!sup)U.filter(u=>u[0]==cur).forEach(u=>{const en=u[0]=='ENR';rows.push(`<div class="row"><div>${wire(u[4],2+u[2]/6,en?'Turbines and grid equipment':'Not named by the company',en?'under 10% of backlog':u[2]+'% of revenue',`${u[3][0].toUpperCase()+u[3].slice(1)}. <b>${E[u[4]]}</b>${src(u[5])}`)}</div><div class="k un">${en?'Data centres':u[1]}</div></div>`)});
+ return rows.join('')||`<p class="none">${sup?'No supplier with a public source yet.':cur=='ANT'||cur=='OAI'?'Sells to many businesses and consumers. No named large customer found.':'No named customer found.'}</p>`}
+function one(){
+ const c=C[cur];
+ $('one').innerHTML=`<h3>Suppliers</h3><div class="side sup">${side(1)}</div><div id="mid"><h2>${c[0]}</h2><p>${c[1]=='private'?'Private company':c[1]}</p><p>${c[2]}</p>${c[3].length?`<dl>${c[3].map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl><p><a href="${S[c[4]]||c[4]}">Source</a></p>`:''}</div><h3 class="r">Customers</h3><div class="side cus">${side(0)}</div>`;
+ $('hint').textContent='Select a block to move to that company, or the text on an arrow for details and source.'+(U.some(u=>u[0]==cur&&cur!='ENR')?' Dashed blocks are large customers the company reports without a name. They may be the same as a named block.':'');
+}
+function render(){$('v1').hidden=view!=1;$('v2').hidden=view!=2;$('t1').setAttribute('aria-pressed',view==1);$('t2').setAttribute('aria-pressed',view==2);$('sel').value=cur;view==1?map():one();try{history.replaceState(null,'',view==2?'#'+cur.toLowerCase():'#chain')}catch{}}
+const go=()=>{const h=location.hash.slice(1).toUpperCase();if(C[h]&&P(h)){cur=h;view=2}else view=h=='CHAIN'||innerWidth>860?1:2;render()};
+$('sel').addEventListener('change',e=>{cur=e.target.value;render()});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id=='t1'||t.id=='t2'){view=+t.id[1];render()}
+ else if(t.id=='open'){view=2;render();$('bar').scrollIntoView()}
+ else if(t.dataset.b){cur=t.dataset.b;render()}
+ else if(t.dataset.k){cur=t.dataset.k;render();$('bar').scrollIntoView()}
+ else if(t.hasAttribute('aria-expanded')){const d=$(t.getAttribute('aria-controls'));d.hidden=!d.hidden;t.setAttribute('aria-expanded',!d.hidden)}});
 function tab(){const q=$('q').value.trim().toLowerCase(),r=L.filter(l=>[N(l[0]),C[l[0]][1],N(l[1]),C[l[1]][1],l[2],l[4],l[7],E[l[5]]].join(' ').toLowerCase().includes(q));
  $('n').textContent=`${r.length} of ${L.length} links`;
  $('tb').innerHTML=r.map(l=>`<tr><td data-l="Seller">${N(l[0])}</td><td data-l="Buyer">${N(l[1])}</td><td data-l="What">${l[2]}</td><td data-l="Size">${l[4]||'not published'}</td><td data-l="Evidence"><span>${E[l[5]]}${src(l[6])}</span></td></tr>`).join('')}
 $('q').addEventListener('input',tab);tab();
-const go=()=>{const h=location.hash.slice(1).toUpperCase();show(G.flatMap(g=>g[1]).includes(h)?h:'NVDA')};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;try{history.replaceState(null,'','#'+k.toLowerCase())}catch{}show(k,!b.closest('#pick')||innerWidth<=860)});
 addEventListener('hashchange',go);go();
+const ro=new ResizeObserver(()=>{if(view==1)wires()});ro.observe($('map'));
 }
 </script></body></html>
