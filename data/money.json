@@ -1,0 +1,15 @@
+[
+{"supplier": "NVDA", "customer": "OAI", "label": "Guarantees up to $105bn", "text": "guarantees up to $105bn of lease and power payments for an OpenAI site in Ohio", "evidence": "f", "source": "nv"},
+{"supplier": "AMZN", "customer": "OAI", "label": "Invested $50bn", "text": "invested $50bn in OpenAI in 2026", "evidence": "s", "source": "st"},
+{"supplier": "NVDA", "customer": "ANT", "label": "Bought shares for $10bn", "text": "bought $10bn of Anthropic shares", "evidence": "s", "source": "vl"},
+{"supplier": "GOOG", "customer": "ANT", "label": "Bought shares for $10bn", "text": "bought $10bn of Anthropic shares", "evidence": "s", "source": "vl"},
+{"supplier": "AMD", "customer": "ANT", "label": "Bought shares for $2.5bn", "text": "bought $2.5bn of Anthropic shares", "evidence": "s", "source": "vl"},
+{"supplier": "AVGO", "customer": "ANT", "label": "Bought shares for $1bn", "text": "bought $1bn of Anthropic shares", "evidence": "s", "source": "vl"},
+{"supplier": "MU", "customer": "ANT", "label": "Bought shares for $1bn", "text": "bought $1bn of Anthropic shares", "evidence": "s", "source": "vl"},
+{"supplier": "MSFT", "customer": "ANT", "label": "Bought shares for $1bn", "text": "bought $1bn of Anthropic shares", "evidence": "s", "source": "vl"},
+{"supplier": "TSM", "customer": "ANT", "label": "Bought shares for $0.5bn", "text": "bought $0.5bn of Anthropic shares", "evidence": "s", "source": "vl"},
+{"supplier": "AMD", "customer": "OAI", "label": "Gave rights to its own shares", "text": "gave OpenAI the right to up to 160 million AMD shares at $0.01", "evidence": "s", "source": "st"},
+{"supplier": "AMD", "customer": "META", "label": "Gave rights to its own shares", "text": "gave Meta the right to up to 160 million AMD shares at $0.01", "evidence": "p", "source": "amdm"},
+{"supplier": "RKLB", "customer": "IRDM", "label": "Buying the company, about $8.0bn", "text": "agreed in June 2026 to buy Iridium. The deal is expected to close in mid-2027", "evidence": "s", "source": "rki"},
+{"supplier": "AMZN", "customer": "GSAT", "label": "Buying the company, about $11.6bn", "text": "agreed in April 2026 to buy Globalstar. The deal is expected to close in 2027", "evidence": "p", "source": "gst"}
+]

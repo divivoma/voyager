@@ -1,0 +1,255 @@
+[
+ {
+  "id": "ai",
+  "name": "AI and chips",
+  "start": "NVDA",
+  "columns": [
+   [
+    [
+     "Chip-making tools",
+     [
+      "ZEISS",
+      "ASML",
+      "LRCX",
+      "AMAT"
+     ]
+    ]
+   ],
+   [
+    [
+     "Factories, memory and chip designs",
+     [
+      "TSM",
+      "SKHY",
+      "MU",
+      "SSNG",
+      "INTC",
+      "ARM"
+     ]
+    ]
+   ],
+   [
+    [
+     "Chip companies",
+     [
+      "NVDA",
+      "AVGO",
+      "AMD",
+      "MRVL",
+      "CBRS",
+      "NXPI"
+     ]
+    ],
+    [
+     "Power",
+     [
+      "CEG",
+      "ENR"
+     ]
+    ]
+   ],
+   [
+    [
+     "Cloud and computing",
+     [
+      "MSFT",
+      "GOOG",
+      "AMZN",
+      "ORCL",
+      "CRWV",
+      "SPCX"
+     ]
+    ]
+   ],
+   [
+    [
+     "AI labs",
+     [
+      "ANT",
+      "OAI",
+      "META"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "space",
+  "name": "Space",
+  "start": "SPCX",
+  "columns": [
+   [
+    [
+     "Chips and spectrum",
+     [
+      "STM",
+      "SATS"
+     ]
+    ]
+   ],
+   [
+    [
+     "Rockets",
+     [
+      "SPCX",
+      "RKLB",
+      "FLY",
+      "BORG",
+      "ULA",
+      "ARIA"
+     ]
+    ]
+   ],
+   [
+    [
+     "Satellites and landers",
+     [
+      "AMZN",
+      "ASTS",
+      "GSAT",
+      "IRDM",
+      "PL",
+      "LUNR"
+     ]
+    ]
+   ],
+   [
+    [
+     "Large customers",
+     [
+      "USG",
+      "AAPL",
+      "T",
+      "VZ",
+      "TMUS",
+      "LMT"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "auto",
+  "name": "Automotive",
+  "start": "NXPI",
+  "columns": [
+   [
+    [
+     "Chip factories",
+     [
+      "TSM",
+      "VSMC",
+      "SSNG"
+     ]
+    ]
+   ],
+   [
+    [
+     "Car chips",
+     [
+      "NXPI",
+      "IFX",
+      "STM",
+      "ON",
+      "QCOM",
+      "NVDA",
+      "MBLY"
+     ]
+    ]
+   ],
+   [
+    [
+     "Car parts",
+     [
+      "BOSCH",
+      "DENSO",
+      "APTV",
+      "AUMO",
+      "MGA"
+     ]
+    ],
+    [
+     "Batteries",
+     [
+      "CATL",
+      "LGES",
+      "PANA",
+      "SSDI"
+     ]
+    ]
+   ],
+   [
+    [
+     "Carmakers",
+     [
+      "TSLA",
+      "TM",
+      "VW",
+      "MBG",
+      "BMW",
+      "GM",
+      "F",
+      "STLA",
+      "HMG",
+      "BYD",
+      "RIVN"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "health",
+  "name": "Healthcare",
+  "start": "LLY",
+  "columns": [
+   [
+    [
+     "Tools and manufacturing",
+     [
+      "TMO",
+      "LONN",
+      "WST",
+      "CTLT",
+      "NRES"
+     ]
+    ]
+   ],
+   [
+    [
+     "Drugmakers",
+     [
+      "LLY",
+      "NVO",
+      "JNJ",
+      "PFE",
+      "MRK",
+      "ABBV",
+      "SNY"
+     ]
+    ]
+   ],
+   [
+    [
+     "US wholesalers",
+     [
+      "MCK",
+      "COR",
+      "CAH"
+     ]
+    ]
+   ],
+   [
+    [
+     "Pharmacies and insurers",
+     [
+      "CVS",
+      "CI",
+      "UNH",
+      "WBA"
+     ]
+    ]
+   ]
+  ]
+ }
+]
