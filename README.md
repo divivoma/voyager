@@ -35,3 +35,14 @@ After a data review, change `UPDATED` in `build.py`.
   `n` no published figure (then `size` stays empty).
 - Never estimate a missing figure.
 - Public information only.
+
+## License
+
+© 2026 divivoma. Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); the full text is in `LICENSE`.
+
+- **Credit:** name divivoma, link to https://github.com/divivoma/supply-chain-screen and to the license, and say if you changed anything.
+- **No commercial use:** you may not sell this work or use it mainly for commercial advantage.
+- **Same license:** if you share a changed version, use this license too.
+
+The license covers the code, wording, layout and arrangement of the data. The underlying facts, company names and
+linked sources belong to their owners or to nobody, and are not covered.
