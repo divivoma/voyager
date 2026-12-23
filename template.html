@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Supply chain screen</title>
-<meta name="claude:search" content="Interactive block diagrams of who supplies whom, like Bloomberg's SPLC, for four markets: AI and chips, space, automotive and healthcare. The whole chain view joins companies with arrows; the one company view shows suppliers on the left and customers on the right, with revenue share, contract size and source. Black and white with blue supply arrows and pink investment arrows.">
+<title>Voyager</title>
+<meta name="claude:search" content="Voyager, a supply chain screen. Interactive block diagrams of who supplies whom, like Bloomberg's SPLC, for four markets: AI and chips, space, automotive and healthcare. The whole chain view joins companies with arrows; the one company view shows suppliers on the left and customers on the right, with revenue share, contract size and source. Black and white with blue supply arrows and pink investment arrows.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111318,#eef0f4);--mute:light-dark(#555b66,#a7afbd);--rule:light-dark(#d3d7de,#303744);--faint:light-dark(#d9dde4,#2a313d);--blue:light-dark(#1746e0,#8fa8ff);--soft:light-dark(#e9eeff,#1a2340);--money:light-dark(#c4114f,#ff86ae);--on:light-dark(#fff,#0e1116)}
@@ -62,7 +62,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;bord
 .sup{border-right:3px solid var(--blue);margin-right:22px}.cus{border-left:3px solid var(--blue);margin-left:22px;padding-block:12px 0}}
 @media(max-width:600px){#one .k{font-size:13px;padding-inline:6px}.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:7em minmax(0,1fr);border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
 </style></head><body><main>
-<h1>Supply chain screen</h1>
+<h1>Voyager</h1>
+<p class="m">Who supplies whom, market by market</p>
 <div id="mk" role="group" aria-label="Market"></div>
 <div id="bar"><div id="tabs"><button id="t1">Whole chain</button><button id="t2">One company</button></div><select id="sel" aria-label="Company"></select></div>
 <div id="key"><span><i></i>Filing or company figure</span><span><i class="p"></i>Press only</span><span><i class="n"></i>No published figure</span><span><i class="money"></i>Supplier invests in, backs or buys its customer</span></div>
@@ -75,7 +76,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;bord
 <p><b>Company filing:</b> read in the filing. <b>Filing, second-hand:</b> a figure from a filing or company report, as quoted by an article or a summary. <b>Press:</b> reported or attributed by media, not confirmed by the company. <b>No figure:</b> a widely known relationship with no published amount.</p>
 <p>Contract totals run over several years, are often maximums, and are not revenue yet. Do not add them up. Gaps are real: Bloomberg fills them with its own estimates, this page does not.</p>
 <p class="m">Data collected <!--DATE-->. It does not update by itself. Made by Claude, whose maker Anthropic is one of the companies shown. Not investment advice.</p>
-<p class="m">© 2026 <a href="https://github.com/divivoma/supply-chain-screen">divivoma</a>. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: credit the author, no commercial use, share changes under the same license.</p></section>
+<p class="m">© 2026 <a href="https://github.com/divivoma/voyager">divivoma</a>. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: credit the author, no commercial use, share changes under the same license.</p></section>
 </main>
 <script>
 {

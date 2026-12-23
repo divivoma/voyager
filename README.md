@@ -1,4 +1,4 @@
-# Supply chain screen
+# Voyager
 
 Block diagrams of who supplies whom in four markets: AI and chips, space, automotive and healthcare.
 Open `index.html` in a browser to use it. It needs no server or installation.
@@ -40,7 +40,7 @@ After a data review, change `UPDATED` in `build.py`.
 
 © 2026 divivoma. Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); the full text is in `LICENSE`.
 
-- **Credit:** name divivoma, link to https://github.com/divivoma/supply-chain-screen and to the license, and say if you changed anything.
+- **Credit:** name divivoma, link to https://github.com/divivoma/voyager and to the license, and say if you changed anything.
 - **No commercial use:** you may not sell this work or use it mainly for commercial advantage.
 - **Same license:** if you share a changed version, use this license too.
 

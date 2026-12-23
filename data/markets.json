@@ -150,6 +150,8 @@
       "NXPI",
       "IFX",
       "STM",
+      "TXN",
+      "REN",
       "ON",
       "QCOM",
       "NVDA",
@@ -191,8 +193,10 @@
       "F",
       "STLA",
       "HMG",
+      "HMC",
       "BYD",
-      "RIVN"
+      "RIVN",
+      "RACE"
      ]
     ]
    ]

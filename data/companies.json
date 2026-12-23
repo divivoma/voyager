@@ -103,5 +103,10 @@
 "LONN": {"name": "Lonza", "ticker": "LONN", "about": "Makes medicines for other companies.", "facts": [["Sales, 2025", "CHF 6.5bn"]], "source": "lon"},
 "WST": {"name": "West Pharmaceutical", "ticker": "WST", "about": "Stoppers, syringes and injection pens.", "facts": [["Ten largest customers, 2025", "47.6%"]], "source": "wst"},
 "CTLT": {"name": "Catalent", "ticker": "private", "about": "Fills and packs medicines. Owned by Novo Holdings, the main owner of Novo Nordisk."},
-"NRES": {"name": "National Resilience", "ticker": "private", "about": "Makes medicines for other companies."}
+"NRES": {"name": "National Resilience", "ticker": "private", "about": "Makes medicines for other companies."},
+"TXN": {"name": "Texas Instruments", "ticker": "TXN", "about": "Analog and power chips for industry and cars. No large customer named in the sources read.", "facts": [["Automotive revenue, 2025", "$5.8bn"], ["Automotive share of revenue", "33%"]], "source": "ti"},
+"REN": {"name": "Renesas", "ticker": "6723", "about": "Car controllers and computers. Toyota owns about 4% of it.", "facts": [["Automotive revenue, 2025", "¥640bn"], ["Largest customer, a distributor", "17.1%"]], "source": "ren"},
+"RACE": {"name": "Ferrari", "ticker": "RACE", "about": "Sports cars and Formula 1.", "facts": [["Revenue, 2025", "€7.1bn"], ["Cars delivered, 2025", "13,640"], ["Ten largest suppliers, share of purchases", "about 23%"], ["Largest single supplier", "at most 4%"]], "source": "fer"},
+"HMC": {"name": "Honda", "ticker": "7267", "about": "Cars and motorcycles."},
+"WTM": {"name": "WT Micro"}
 }

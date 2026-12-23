@@ -180,5 +180,10 @@
 {"seller": "NRES", "buyer": "LLY", "what": "Filling injection pens", "share": null, "size": "", "evidence": "n", "source": "nre", "note": "Reported by media in 2024. Lilly does not give details."},
 {"seller": "CTLT", "buyer": "LLY", "what": "Filling injections", "share": null, "size": "", "evidence": "n", "source": "", "note": "Lilly said in 2024 that it had a contract with Catalent."},
 {"seller": "CTLT", "buyer": "NVO", "what": "Filling injections", "share": null, "size": "", "evidence": "n", "source": "ctn", "note": "In 2024 Novo Nordisk bought three former Catalent plants for $11bn."},
-{"seller": "LONN", "buyer": "VRTX", "what": "Gene therapy", "share": null, "size": "", "evidence": "n", "source": "lon", "note": "Long-term supply of Casgevy."}
+{"seller": "LONN", "buyer": "VRTX", "what": "Gene therapy", "share": null, "size": "", "evidence": "n", "source": "lon", "note": "Long-term supply of Casgevy."},
+{"seller": "REN", "buyer": "WTM", "what": "Chips, through a distributor", "share": 17.1, "size": "17.1% of revenue, 2025", "evidence": "f", "source": "ren", "note": "The only customer above 10% in 2025."},
+{"seller": "REN", "buyer": "DENSO", "what": "Driving assistance computers", "share": null, "size": "", "evidence": "n", "source": "rag", "note": "Chosen for the driving assistance unit that Denso builds for the new Toyota RAV4."},
+{"seller": "REN", "buyer": "HMC", "what": "Main car computer, being developed", "share": null, "size": "", "evidence": "n", "source": "hon", "note": "A development agreement from January 2025 for electric cars due in the late 2020s, not a supply contract with volumes."},
+{"seller": "TSM", "buyer": "REN", "what": "Chip manufacturing", "share": null, "size": "", "evidence": "n", "source": "hon", "note": "Named as the maker of the chip that Renesas is developing with Honda."},
+{"seller": "SSNG", "buyer": "RACE", "what": "Screens for the Luce electric car", "share": null, "size": "Only supplier of these screens", "evidence": "p", "source": "luc", "note": "Made by Samsung Display. Announced in May 2026."}
 ]
